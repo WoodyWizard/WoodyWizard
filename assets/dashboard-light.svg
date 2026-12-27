@@ -41,7 +41,7 @@
 
     <!-- Header -->
     <text x="24" y="44" class="title">~/WoodyWizard <tspan fill="#0369a1">$</tspan> stats --winter<tspan dx="5" class="blink" fill="#a16207">▌</tspan></text>
-    <text x="24" y="67" class="mono">on GitHub since 2013 · 5 followers · 78 active days · updated 2026-12-27</text>
+    <text x="24" y="67" class="mono">on GitHub since 2013 · 5 followers · 81 active days · updated 2026-12-27</text>
 
     <!-- Seasonal badge + rotating winter-chamomile snowflake -->
     <rect x="662.0" y="27" width="120.0" height="24" rx="12"
@@ -57,7 +57,7 @@
           stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="24.0" y="106.0" width="4" height="60.0" rx="2" fill="#0369a1"/>
     <text x="42.0" y="115.0" class="label">Contributions (1y)</text>
-    <text x="42.0" y="150.0" class="big">6,000</text>
+    <text x="42.0" y="150.0" class="big">6,001</text>
     <text x="42.0" y="171.0" class="small">peak: 320 on Nov 15</text>
   </g>
 
@@ -90,7 +90,7 @@
           stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="642.0" y="106.0" width="4" height="60.0" rx="2" fill="#075985"/>
     <text x="660.0" y="115.0" class="label">Commits</text>
-    <text x="660.0" y="150.0" class="big">5,730</text>
+    <text x="660.0" y="150.0" class="big">5,731</text>
     <text x="660.0" y="171.0" class="small">181 issues · 9 PRs · 69 priv</text>
   </g>
 
@@ -100,20 +100,20 @@
     <text x="42" y="222" class="label">Weekly rhythm</text>
     <text x="374" y="222" class="small" text-anchor="end">peak: Fri (1,174)</text>
 
-    <rect x="54.4" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="54.4" y="268.9" width="26" height="16.1" rx="5.5" fill="url(#barIce)"><title>Mon: 377 contributions</title></rect>    <path d="M 58.4,271.7 Q 67.4,270.1 76.4,271.7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+    <rect x="54.4" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="54.4" y="268.9" width="26" height="16.1" rx="5.5" fill="url(#barIce)"><title>Mon: 379 contributions</title></rect>    <path d="M 58.4,271.7 Q 67.4,270.1 76.4,271.7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="67.4" y="300" text-anchor="middle" class="wd-lbl">Mon</text>
     <rect x="101.3" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="101.3" y="257.6" width="26" height="27.4" rx="5.5" fill="url(#barIce)"><title>Tue: 644 contributions</title></rect>    <path d="M 105.3,260.4 Q 114.3,258.8 123.3,260.4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="114.3" y="300" text-anchor="middle" class="wd-lbl">Tue</text>
-    <rect x="148.1" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="148.1" y="242.2" width="26" height="42.8" rx="5.5" fill="url(#barIce)"><title>Wed: 1,004 contributions</title></rect>    <path d="M 152.1,245.0 Q 161.1,243.4 170.1,245.0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+    <rect x="148.1" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="148.1" y="242.3" width="26" height="42.7" rx="5.5" fill="url(#barIce)"><title>Wed: 1,002 contributions</title></rect>    <path d="M 152.1,245.1 Q 161.1,243.5 170.1,245.1" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="161.1" y="300" text-anchor="middle" class="wd-lbl">Wed</text>
-    <rect x="195.0" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="195.0" y="241.4" width="26" height="43.6" rx="5.5" fill="url(#barIce)"><title>Thu: 1,024 contributions</title></rect>    <path d="M 199.0,244.2 Q 208.0,242.6 217.0,244.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+    <rect x="195.0" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="195.0" y="241.3" width="26" height="43.7" rx="5.5" fill="url(#barIce)"><title>Thu: 1,025 contributions</title></rect>    <path d="M 199.0,244.1 Q 208.0,242.5 217.0,244.1" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="208.0" y="300" text-anchor="middle" class="wd-lbl">Thu</text>
     <rect x="241.9" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="241.9" y="235.0" width="26" height="50.0" rx="5.5" fill="url(#barPeak)"><title>Fri: 1,174 contributions</title></rect>    <path d="M 245.9,237.8 Q 254.9,236.2 263.9,237.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.52"/>
     <circle cx="254.9" cy="229.5" r="2.2" fill="#a16207"/>
     <text x="254.9" y="300" text-anchor="middle" class="wd-lbl wd-peak">Fri</text>
-    <rect x="288.7" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="288.7" y="255.9" width="26" height="29.1" rx="5.5" fill="url(#barIce)"><title>Sat: 684 contributions</title></rect>    <path d="M 292.7,258.7 Q 301.7,257.1 310.7,258.7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+    <rect x="288.7" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="288.7" y="255.8" width="26" height="29.2" rx="5.5" fill="url(#barIce)"><title>Sat: 686 contributions</title></rect>    <path d="M 292.7,258.6 Q 301.7,257.0 310.7,258.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="301.7" y="300" text-anchor="middle" class="wd-lbl">Sat</text>
-    <rect x="335.6" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="335.6" y="238.4" width="26" height="46.6" rx="5.5" fill="url(#barIce)"><title>Sun: 1,093 contributions</title></rect>    <path d="M 339.6,241.2 Q 348.6,239.6 357.6,241.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+    <rect x="335.6" y="235" width="26" height="50" rx="5.5" fill="#e4eff8"/>    <rect x="335.6" y="238.5" width="26" height="46.5" rx="5.5" fill="url(#barIce)"><title>Sun: 1,091 contributions</title></rect>    <path d="M 339.6,241.3 Q 348.6,239.7 357.6,241.3" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
     <text x="348.6" y="300" text-anchor="middle" class="wd-lbl">Sun</text>
   </g>
 
