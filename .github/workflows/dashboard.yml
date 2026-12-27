@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate dashboard SVGs
+      - name: Generate winter profile SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/dashboard.py ${{ github.repository_owner }}
@@ -37,23 +37,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git diff --cached --quiet || git commit -m "chore: refresh dashboard"
+          git diff --cached --quiet || git commit -m "chore: refresh winter profile SVGs"
           git push
-
-  snake:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-light.svg?color_snake=#d9a400&color_dots=#e9efe4,#bfe3b4,#7cc68a,#3f9b5a,#1f6b3a
-            dist/snake-dark.svg?palette=github-dark&color_snake=#f4d35e&color_dots=#1b3125,#2e5e3e,#3f8a55,#5fbf72,#a6eb8f
-
-      - uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-          keep_history: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

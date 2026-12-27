@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the profile dashboard SVGs (dark + light) from the GitHub GraphQL API.
+"""Generate winter profile SVGs (hero, dashboard, divider, footer) from GitHub GraphQL API.
 
 Usage: GITHUB_TOKEN=... python3 scripts/dashboard.py [login]
 Only public data is used; private repositories never appear by name.
@@ -12,10 +12,23 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
+from footer import render_divider, render_footer
+from hero import render_hero
+from motifs import winter_chamomile
+from theme import (
+    FONT,
+    MONO,
+    THEMES,
+    W,
+    calibrate_lang_color,
+    seasonal_short,
+)
+
 LOGIN = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GH_LOGIN", "WoodyWizard")
 OUT = Path(__file__).resolve().parent.parent / "assets"
 # Markup and build files skew the language bar, so they are left out.
 SKIP_LANGS = {"HTML", "CSS", "Makefile", "CMake", "Meson", "Vim Script", "Dockerfile"}
+WEEKDAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 QUERY = """
 query($login: String!) {
@@ -101,6 +114,12 @@ def collect(user):
     languages = [(n, v["color"], v["size"] / total) for n, v in top]
     if rest > 0.005:
         languages.append(("Other", "#6e7681", rest))
+
+    weekday_counts = [0] * 7
+    for d in days:
+        wd = dt.date.fromisoformat(d["date"]).weekday()  # Mon=0 .. Sun=6
+        weekday_counts[wd] += d["contributionCount"]
+
     current, longest = streaks(days)
     best = max(days, key=lambda d: d["contributionCount"]) if days else None
     return {
@@ -119,181 +138,215 @@ def collect(user):
         "current": current,
         "longest": longest,
         "best": best,
-        "weeks": weeks,
+        "weekdays": list(zip(WEEKDAY_NAMES, weekday_counts)),
         "languages": languages,
         "active_days": sum(1 for d in days if d["contributionCount"] > 0),
     }
 
 
-THEMES = {
-    "dark": {
-        "bg1": "#0e1a14", "bg2": "#13261c", "card": "#16291f", "stroke": "#24402f",
-        "text": "#f3efe2", "muted": "#9fb3a5", "accent": "#f4d35e", "accent2": "#7bd389",
-        "petal": "#f8f5ec", "petal_stroke": "none",
-        "heat": ["#1b3125", "#2e5e3e", "#3f8a55", "#5fbf72", "#a6eb8f"],
-    },
-    "light": {
-        "bg1": "#fbf8ef", "bg2": "#f1f6ec", "card": "#ffffff", "stroke": "#dfe7d8",
-        "text": "#1d2a21", "muted": "#5d6f62", "accent": "#d9a400", "accent2": "#2f8a4c",
-        "petal": "#ffffff", "petal_stroke": "#e3d9b8",
-        "heat": ["#e9efe4", "#bfe3b4", "#7cc68a", "#3f9b5a", "#1f6b3a"],
-    },
-}
-LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-
-W, H = 860, 470
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+def fmt_int(n: int) -> str:
+    return f"{n:,}"
 
 
-def chamomile(cx, cy, r, t, spin=True):
-    """A small chamomile flower: white petals around a yellow center."""
-    petals = "".join(
-        f'<ellipse cx="0" cy="{-r * 0.62:.1f}" rx="{r * 0.22:.1f}" ry="{r * 0.42:.1f}" '
-        f'transform="rotate({a})" fill="{t["petal"]}" stroke="{t["petal_stroke"]}"/>'
-        for a in range(0, 360, 30)
-    )
-    cls = ' class="spin"' if spin else ""
-    return (
-        f'<g transform="translate({cx},{cy})"><g{cls}>{petals}'
-        f'<circle r="{r * 0.3:.1f}" fill="{t["accent"]}"/></g></g>'
-    )
+def fmt_best_date(best: dict | None) -> str:
+    if not best or not best.get("contributionCount"):
+        return "in the last year"
+    d = dt.date.fromisoformat(best["date"])
+    return f"peak: {fmt_int(best['contributionCount'])} on {d:%b %d}"
 
 
-def tile(x, y, w, h, label, value, sub, color, t, delay):
+def tile(x: float, y: float, w: float, h: float, label: str, value_markup: str, sub: str, color: str, t: dict) -> str:
     return f"""
-  <g class="rise" style="animation-delay:{delay}s">
-    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{t['card']}" stroke="{t['stroke']}"/>
-    <rect x="{x}" y="{y + 18}" width="4" height="{h - 36}" rx="2" fill="{color}"/>
-    <text x="{x + 20}" y="{y + 28}" class="label">{escape(label)}</text>
-    <text x="{x + 20}" y="{y + 64}" class="big" fill="{color}">{escape(str(value))}</text>
-    <text x="{x + 20}" y="{y + 86}" class="small">{escape(sub)}</text>
+  <g>
+    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="14"
+          fill="{t['card']}" stroke="{t['stroke']}"/>
+    <path d="M {x + 14:.1f},{y + 1:.1f} L {x + w - 14:.1f},{y + 1:.1f}"
+          stroke="{t['frost_edge']}" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="{x:.1f}" y="{y + 18:.1f}" width="4" height="{h - 36:.1f}" rx="2" fill="{color}"/>
+    <text x="{x + 18:.1f}" y="{y + 27:.1f}" class="label">{escape(label)}</text>
+    <text x="{x + 18:.1f}" y="{y + 62:.1f}" class="big">{value_markup}</text>
+    <text x="{x + 18:.1f}" y="{y + 83:.1f}" class="small">{escape(sub)}</text>
   </g>"""
 
 
-def render(s, theme):
+def render_dashboard(s: dict, theme: str, today: dt.date) -> str:
     t = THEMES[theme]
-    today = dt.date.today()
-    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img"
-  aria-label="{escape(s['name'])} GitHub dashboard">
-  <title>{escape(s['name'])} · GitHub dashboard</title>
+    h = 334
+    pad = 24
+    inner_w = W - 2 * pad  # 812
+    season_tag = seasonal_short(today)
+    tag_w = max(112, len(season_tag) * 7.6 + 44)
+    tag_x = W - pad - 54 - tag_w  # comfortably left of the spinning snowflake crest
+
+    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img"
+  aria-label="{escape(s['name'])} GitHub winter telemetry">
+  <title>{escape(s['name'])} · Winter telemetry</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{t['bg1']}"/><stop offset="1" stop-color="{t['bg2']}"/>
+    <clipPath id="dashClip"><rect width="{W}" height="{h}" rx="20"/></clipPath>
+    <linearGradient id="dashBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{t['bg1']}"/>
+      <stop offset="1" stop-color="{t['bg2']}"/>
+    </linearGradient>
+    <linearGradient id="barIce" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{t['bar_top']}"/>
+      <stop offset="1" stop-color="{t['bar_bot']}"/>
+    </linearGradient>
+    <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{t['bar_peak_top']}"/>
+      <stop offset="1" stop-color="{t['bar_peak_bot']}"/>
     </linearGradient>
   </defs>
   <style>
     text {{ font-family: {FONT}; fill: {t['text']}; }}
-    .title {{ font-size: 22px; font-weight: 700; }}
-    .label {{ font-size: 12px; fill: {t['muted']}; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }}
-    .big {{ font-family: {MONO}; font-size: 30px; font-weight: 700; }}
-    .small {{ font-size: 12px; fill: {t['muted']}; }}
-    .mono {{ font-family: {MONO}; font-size: 13px; fill: {t['muted']}; }}
-    .rise {{ opacity: 0; animation: rise .7s ease-out forwards; }}
-    .cell {{ opacity: 0; animation: pop .4s ease-out forwards; }}
-    .grow {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow 1.2s cubic-bezier(.2,.8,.2,1) .4s forwards; }}
-    .spin {{ animation: spin 18s linear infinite; }}
-    .blink {{ animation: blink 1s steps(1) infinite; }}
-    @keyframes rise {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: none; }} }}
-    @keyframes pop {{ to {{ opacity: 1; }} }}
-    @keyframes grow {{ to {{ transform: scaleX(1); }} }}
+    .title {{ font-size: 21px; font-weight: 700; }}
+    .label {{ font-size: 11px; fill: {t['muted']}; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }}
+    .big {{ font-family: {MONO}; font-size: 28px; font-weight: 700; }}
+    .small {{ font-size: 11.5px; fill: {t['muted']}; }}
+    .mono {{ font-family: {MONO}; font-size: 12.5px; fill: {t['muted']}; }}
+    .tag-txt {{ font-family: {MONO}; font-size: 11px; font-weight: 600; fill: {t['ice']}; }}
+    .wd-lbl {{ font-family: {MONO}; font-size: 10.5px; fill: {t['muted']}; }}
+    .wd-peak {{ fill: {t['gold']}; font-weight: 700; }}
+    .star-gold {{ fill: {t['gold']}; }}
+    .spin {{ animation: spin 36s linear infinite; }}
+    .blink {{ animation: blink 1.1s steps(1) infinite; }}
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{
+      .spin, .blink {{ animation: none !important; }}
+    }}
   </style>
-  <rect width="{W}" height="{H}" rx="20" fill="url(#bg)" stroke="{t['stroke']}"/>
-  {chamomile(812, 44, 26, t)}
-  {chamomile(780, 74, 13, t)}
-  <text x="30" y="48" class="title">~/{escape(LOGIN)} <tspan fill="{t['accent2']}">$</tspan> stats<tspan class="blink" fill="{t['accent']}">▌</tspan></text>
-  <text x="30" y="72" class="mono">on GitHub since {s['since']} · {s['followers']} followers · updated {today:%Y-%m-%d}</text>
+
+  <g clip-path="url(#dashClip)">
+    <rect width="{W}" height="{h}" fill="url(#dashBg)"/>
+
+    <!-- Header -->
+    <text x="{pad}" y="44" class="title">~/{escape(LOGIN)} <tspan fill="{t['ice']}">$</tspan> stats --winter<tspan dx="5" class="blink" fill="{t['gold']}">▌</tspan></text>
+    <text x="{pad}" y="67" class="mono">on GitHub since {s['since']} · {s['followers']} followers · {s['active_days']} active days · updated {today:%Y-%m-%d}</text>
+
+    <!-- Seasonal badge + rotating winter-chamomile snowflake -->
+    <rect x="{tag_x:.1f}" y="27" width="{tag_w:.1f}" height="24" rx="12"
+          fill="{t['pill_bg']}" stroke="{t['pill_stroke']}"/>
+    <text x="{tag_x + tag_w / 2:.1f}" y="42.8" text-anchor="middle" class="tag-txt">❄&#xFE0E; {escape(season_tag)}</text>
+    {winter_chamomile(W - pad - 20, 44, 18.5, t, spin=True, dur=36)}
 """]
 
-    # Stat tiles
+    # Row 1: 4 equal stat tiles aligned strictly to [pad .. W - pad]
+    gap = 12
+    tw = (inner_w - 3 * gap) / 4  # 194.0
     tiles = [
-        ("Contributions", s["contrib"], "in the last year", t["accent2"]),
-        ("Current streak", f"{s['current']}d", f"best: {s['longest']} days", t["accent"]),
-        ("Commits", s["commits"], f"{s['prs']} pull requests · {s['reviews']} reviews", t["accent2"]),
-        ("Stars earned", f"★ {s['stars']}", f"{s['repos']} public repos · {s['forks']} forks", t["accent"]),
+        ("Contributions (1y)", escape(fmt_int(s["contrib"])), fmt_best_date(s["best"]), t["ice"]),
+        ("Current streak", escape(f"{s['current']}d"), f"longest: {s['longest']} days", t["gold"]),
+        ("Stars earned", f'<tspan class="star-gold">★</tspan> {escape(fmt_int(s["stars"]))}', f"{s['repos']} public repos · {s['forks']} forks", t["pine_mint"]),
+        ("Commits", escape(fmt_int(s["commits"])), f"{s['issues']} issues · {s['prs']} PRs · {s['private']} priv", t["ice_deep"]),
     ]
-    tw, gap = 190, 13
     for i, (label, value, sub, color) in enumerate(tiles):
-        parts.append(tile(30 + i * (tw + gap), 92, tw, 100, label, value, sub, color, t, 0.1 + i * 0.12))
+        parts.append(tile(pad + i * (tw + gap), 88, tw, 96, label, value, sub, color, t))
 
-    # Language bar (right block, under the tiles row is the heatmap; languages sit on the bottom row)
-    # Heatmap: last 53 weeks
-    hx, hy, cell, cg = 30, 236, 11, 3
-    parts.append(f'<g class="rise" style="animation-delay:.5s"><rect x="18" y="208" width="{W - 36}" height="140" rx="14" fill="{t["card"]}" stroke="{t["stroke"]}"/>')
-    parts.append(f'<text x="32" y="230" class="label">Activity · last 12 months</text>')
-    best = s["best"]
-    if best and best["contributionCount"]:
+    # Row 2: Two complementary high-signal cards (zero heatmap repetition!)
+    by = 198
+    bh = 114
+    lw = 368
+    rw = inner_w - lw - gap  # 432
+    rx_panel = pad + lw + gap  # 404
+
+    # Left panel: Weekly Rhythm (Mon..Sun)
+    wds = s["weekdays"]
+    peak_day, peak_val = max(wds, key=lambda kv: kv[1]) if wds else ("Fri", 0)
+    max_wd = max((v for _, v in wds), default=1) or 1
+    parts.append(f"""
+  <g>
+    <rect x="{pad}" y="{by}" width="{lw}" height="{bh}" rx="14" fill="{t['card']}" stroke="{t['stroke']}"/>
+    <path d="M {pad + 14},{by + 1} L {pad + lw - 14},{by + 1}" stroke="{t['frost_edge']}" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="{pad + 18}" y="{by + 24}" class="label">Weekly rhythm</text>
+    <text x="{pad + lw - 18}" y="{by + 24}" class="small" text-anchor="end">peak: {peak_day} ({fmt_int(peak_val)})</text>
+""")
+    chart_x = pad + 20
+    chart_w = lw - 40
+    slot = chart_w / 7
+    bar_w = 26
+    track_top = by + 37
+    track_h = 50
+    for idx, (day_name, val) in enumerate(wds):
+        bx = chart_x + idx * slot + (slot - bar_w) / 2
+        cx_bar = bx + bar_w / 2
+        is_peak = val == peak_val and val > 0
+        bar_h = max(7.0, track_h * (val / max_wd)) if val > 0 else 4.0
+        bar_y = track_top + track_h - bar_h
+        fill_id = "url(#barPeak)" if is_peak else "url(#barIce)"
+        lbl_cls = "wd-lbl wd-peak" if is_peak else "wd-lbl"
+        cap_op = "0.52" if (theme == "light" and is_peak) else ("0.68" if theme == "light" else "0.80")
         parts.append(
-            f'<text x="{W - 32}" y="230" class="small" text-anchor="end">{s["active_days"]} active days · '
-            f'busiest: {best["contributionCount"]} on {best["date"]}</text>'
+            f'    <rect x="{bx:.1f}" y="{track_top}" width="{bar_w}" height="{track_h}" rx="5.5" fill="{t["bar_track"]}"/>'
+            f'    <rect x="{bx:.1f}" y="{bar_y:.1f}" width="{bar_w}" height="{bar_h:.1f}" rx="5.5" fill="{fill_id}">'
+            f'<title>{day_name}: {fmt_int(val)} contributions</title></rect>'
+            f'    <path d="M {bx + 4.0:.1f},{bar_y + 2.8:.1f} Q {cx_bar:.1f},{bar_y + 1.2:.1f} {bx + bar_w - 4.0:.1f},{bar_y + 2.8:.1f}" '
+            f'fill="none" stroke="{t["snow_cap"]}" stroke-width="1.8" stroke-linecap="round" opacity="{cap_op}"/>'
         )
-    parts.append("</g>")
-    weeks = s["weeks"][-58:]
-    hx = (W - (len(weeks) * (cell + cg) - cg)) / 2
-    month_seen = None
-    for wi, w in enumerate(weeks):
-        x = hx + wi * (cell + cg)
-        first = w["contributionDays"][0]["date"]
-        month = first[5:7]
-        if month != month_seen and int(first[8:10]) <= 7:
-            name = dt.date.fromisoformat(first).strftime("%b")
-            parts.append(f'<text x="{x:.1f}" y="{hy + 10}" class="small" style="font-size:10px">{name}</text>')
-            month_seen = month
-        for d in w["contributionDays"]:
-            wd = dt.date.fromisoformat(d["date"]).isoweekday() % 7  # Sunday = 0
-            y = hy + 18 + wd * (cell + cg)
-            lvl = LEVELS.get(d["contributionLevel"], 0)
-            delay = 0.6 + wi * 0.018
-            parts.append(
-                f'<rect class="cell" style="animation-delay:{delay:.2f}s" x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" '
-                f'rx="2.5" fill="{t["heat"][lvl]}"><title>{d["date"]}: {d["contributionCount"]}</title></rect>'
-            )
+        if is_peak:
+            parts.append(f'    <circle cx="{cx_bar:.1f}" cy="{track_top - 5.5:.1f}" r="2.2" fill="{t["gold"]}"/>')
+        parts.append(f'    <text x="{cx_bar:.1f}" y="{by + 102}" text-anchor="middle" class="{lbl_cls}">{day_name}</text>')
+    parts.append("  </g>")
 
-    # Bottom left: breakdown
-    by = 364
-    parts.append(f'<g class="rise" style="animation-delay:.8s"><rect x="18" y="{by}" width="420" height="88" rx="14" fill="{t["card"]}" stroke="{t["stroke"]}"/>')
-    parts.append(f'<text x="34" y="{by + 26}" class="label">Last 12 months in numbers</text>')
-    rows = [
-        ("commits", s["commits"]), ("pull requests", s["prs"]),
-        ("issues", s["issues"]), ("private work", s["private"]),
-    ]
-    for i, (k, v) in enumerate(rows):
-        x = 34 + i * 100
-        parts.append(f'<text x="{x}" y="{by + 58}" class="big" style="font-size:22px" fill="{t["accent2"] if i % 2 == 0 else t["accent"]}">{v}</text>')
-        parts.append(f'<text x="{x}" y="{by + 76}" class="small">{k}</text>')
-    parts.append("</g>")
-
-    # Bottom right: languages
-    lx, lw = 454, W - 454 - 18
-    parts.append(f'<g class="rise" style="animation-delay:.95s"><rect x="{lx}" y="{by}" width="{lw}" height="88" rx="14" fill="{t["card"]}" stroke="{t["stroke"]}"/>')
-    parts.append(f'<text x="{lx + 16}" y="{by + 26}" class="label">Languages</text>')
-    bx, bw = lx + 16, lw - 32
-    parts.append(f'<clipPath id="lc"><rect x="{bx}" y="{by + 36}" width="{bw}" height="10" rx="5"/></clipPath><g clip-path="url(#lc)"><g class="grow">')
-    cur = bx
-    for name, color, share in s["languages"]:
-        seg = bw * share
-        parts.append(f'<rect x="{cur:.1f}" y="{by + 36}" width="{seg + 0.5:.1f}" height="10" fill="{color}"/>')
+    # Right panel: Top Languages
+    parts.append(f"""
+  <g>
+    <rect x="{rx_panel}" y="{by}" width="{rw}" height="{bh}" rx="14" fill="{t['card']}" stroke="{t['stroke']}"/>
+    <path d="M {rx_panel + 14},{by + 1} L {rx_panel + rw - 14},{by + 1}" stroke="{t['frost_edge']}" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="{rx_panel + 18}" y="{by + 24}" class="label">Top languages</text>
+    <text x="{rx_panel + rw - 18}" y="{by + 24}" class="small" text-anchor="end">public repos</text>
+""")
+    lbx = rx_panel + 18
+    lbw = rw - 36  # 396
+    lby = by + 38
+    parts.append(
+        f'    <clipPath id="langBar"><rect x="{lbx}" y="{lby}" width="{lbw}" height="12" rx="6"/></clipPath>'
+        f'    <g clip-path="url(#langBar)">'
+    )
+    cur = float(lbx)
+    for name, raw_color, share in s["languages"]:
+        col = calibrate_lang_color(name, raw_color, theme)
+        seg = lbw * share
+        parts.append(f'      <rect x="{cur:.1f}" y="{lby}" width="{seg + 0.6:.1f}" height="12" fill="{col}"/>')
         cur += seg
-    parts.append("</g></g>")
-    for i, (name, color, share) in enumerate(s["languages"][:6]):
-        col, row = i % 3, i // 3
-        x, y = bx + col * (bw / 3), by + 64 + row * 17
-        parts.append(f'<circle cx="{x + 4}" cy="{y - 4}" r="4" fill="{color}"/>')
-        parts.append(f'<text x="{x + 13}" y="{y}" class="small">{escape(name)} <tspan class="mono" style="font-size:11px">{share * 100:.1f}%</tspan></text>')
-    parts.append("</g>")
+    # Delicate ice-gloss sheen along top of language bar
+    parts.append(
+        f'      <rect x="{lbx}" y="{lby}" width="{lbw}" height="4" fill="#ffffff" opacity="0.16"/>'
+        f'    </g>'
+    )
+    col_w = lbw / 3
+    for i, (name, raw_color, share) in enumerate(s["languages"][:6]):
+        col_i, row_i = i % 3, i // 3
+        lx = lbx + col_i * col_w
+        ly = by + 75 + row_i * 22
+        col = calibrate_lang_color(name, raw_color, theme)
+        parts.append(
+            f'    <circle cx="{lx + 4.5:.1f}" cy="{ly - 4:.1f}" r="4.2" fill="{col}" stroke="{t["lang_dot_stroke"]}" stroke-width="0.9"/>'
+            f'    <text x="{lx + 14:.1f}" y="{ly}" class="small">{escape(name)} '
+            f'<tspan class="mono" style="font-size:11px">{share * 100:.1f}%</tspan></text>'
+        )
+    parts.append("  </g>")
 
-    parts.append("</svg>\n")
+    parts.append(f"""  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="20" fill="none" stroke="{t['stroke']}"/>
+  <path d="M 32,1.5 L {W - 32},1.5" stroke="{t['frost_edge']}" stroke-opacity="0.24" stroke-width="1"/>
+</svg>
+""")
     return "\n".join(parts)
 
 
 def main():
     stats = collect(fetch())
+    today = dt.date.today()
     OUT.mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
-        (OUT / f"dashboard-{theme}.svg").write_text(render(stats, theme), encoding="utf-8")
-    print(f"dashboard updated: {stats['contrib']} contributions, streak {stats['current']}d, ★{stats['stars']}")
+        (OUT / f"hero-{theme}.svg").write_text(render_hero(LOGIN, theme, today), encoding="utf-8")
+        (OUT / f"dashboard-{theme}.svg").write_text(render_dashboard(stats, theme, today), encoding="utf-8")
+        (OUT / f"divider-{theme}.svg").write_text(render_divider(theme), encoding="utf-8")
+        (OUT / f"footer-{theme}.svg").write_text(render_footer(LOGIN, theme, today), encoding="utf-8")
+    print(
+        f"winter profile updated: {stats['contrib']} contributions, "
+        f"streak {stats['current']}d, ★{stats['stars']}"
+    )
 
 
 if __name__ == "__main__":
