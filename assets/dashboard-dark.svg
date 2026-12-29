@@ -41,12 +41,12 @@
 
     <!-- Header -->
     <text x="24" y="44" class="title">~/WoodyWizard <tspan fill="#7dd3fc">$</tspan> stats --winter<tspan dx="5" class="blink" fill="#f6c85f">▌</tspan></text>
-    <text x="24" y="67" class="mono">on GitHub since 2013 · 5 followers · 82 active days · updated 2026-12-28</text>
+    <text x="24" y="67" class="mono">on GitHub since 2013 · 5 followers · 83 active days · updated 2026-12-29</text>
 
     <!-- Seasonal badge + rotating winter-chamomile snowflake -->
     <rect x="662.0" y="27" width="120.0" height="24" rx="12"
           fill="#0e2236" stroke="#2c5273"/>
-    <text x="722.0" y="42.8" text-anchor="middle" class="tag-txt">❄&#xFE0E; 4d to 2027</text>
+    <text x="722.0" y="42.8" text-anchor="middle" class="tag-txt">❄&#xFE0E; 3d to 2027</text>
     <g transform="translate(816.0,44.0)"><g class="spin" style="animation-duration:36s"><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(30)" fill="#e6f4ff" opacity="0.58"/><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(90)" fill="#e6f4ff" opacity="0.58"/><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(150)" fill="#e6f4ff" opacity="0.58"/><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(210)" fill="#e6f4ff" opacity="0.58"/><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(270)" fill="#e6f4ff" opacity="0.58"/><ellipse cx="0" cy="-8.1" rx="2.04" ry="4.07" transform="rotate(330)" fill="#e6f4ff" opacity="0.58"/><g transform="rotate(0)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><g transform="rotate(60)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><g transform="rotate(120)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><g transform="rotate(180)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><g transform="rotate(240)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><g transform="rotate(300)"><line x1="0" y1="-5.2" x2="0" y2="-18.5" stroke="#e6f4ff" stroke-width="1.57" stroke-linecap="round"/><path d="M -4.4,-12.8 L 0,-9.6 L 4.4,-12.8" fill="none" stroke="#e6f4ff" stroke-width="1.26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -3.0,-16.6 L 0,-14.4 L 3.0,-16.6" fill="none" stroke="#e6f4ff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-18.5" r="1.20" fill="#e6f4ff"/></g><circle r="4.62" fill="#f6c85f"/><circle cx="-1.11" cy="-1.11" r="1.67" fill="#fff7d6" opacity="0.8"/></g></g>
 
 
@@ -57,8 +57,8 @@
           stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="24.0" y="106.0" width="4" height="60.0" rx="2" fill="#7dd3fc"/>
     <text x="42.0" y="115.0" class="label">Contributions (1y)</text>
-    <text x="42.0" y="150.0" class="big">6,003</text>
-    <text x="42.0" y="171.0" class="small">peak: 320 on Nov 15</text>
+    <text x="42.0" y="150.0" class="big">6,356</text>
+    <text x="42.0" y="171.0" class="small">peak: 333 on Dec 28</text>
   </g>
 
   <g>
@@ -68,7 +68,7 @@
           stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="230.0" y="106.0" width="4" height="60.0" rx="2" fill="#f6c85f"/>
     <text x="248.0" y="115.0" class="label">Current streak</text>
-    <text x="248.0" y="150.0" class="big">12d</text>
+    <text x="248.0" y="150.0" class="big">13d</text>
     <text x="248.0" y="171.0" class="small">longest: 32 days</text>
   </g>
 
@@ -79,7 +79,7 @@
           stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="436.0" y="106.0" width="4" height="60.0" rx="2" fill="#6ee7b7"/>
     <text x="454.0" y="115.0" class="label">Stars earned</text>
-    <text x="454.0" y="150.0" class="big"><tspan class="star-gold">★</tspan> 167</text>
+    <text x="454.0" y="150.0" class="big"><tspan class="star-gold">★</tspan> 168</text>
     <text x="454.0" y="171.0" class="small">20 public repos · 8 forks</text>
   </g>
 
@@ -90,7 +90,7 @@
           stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
     <rect x="642.0" y="106.0" width="4" height="60.0" rx="2" fill="#38bdf8"/>
     <text x="660.0" y="115.0" class="label">Commits</text>
-    <text x="660.0" y="150.0" class="big">5,733</text>
+    <text x="660.0" y="150.0" class="big">6,086</text>
     <text x="660.0" y="171.0" class="small">181 issues · 9 PRs · 69 priv</text>
   </g>
 
@@ -100,7 +100,7 @@
     <text x="42" y="222" class="label">Weekly rhythm</text>
     <text x="374" y="222" class="small" text-anchor="end">peak: Fri (1,174)</text>
 
-    <rect x="54.4" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="54.4" y="268.9" width="26" height="16.1" rx="5.5" fill="url(#barIce)"><title>Mon: 379 contributions</title></rect>    <path d="M 58.4,271.7 Q 67.4,270.1 76.4,271.7" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
+    <rect x="54.4" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="54.4" y="254.7" width="26" height="30.3" rx="5.5" fill="url(#barIce)"><title>Mon: 712 contributions</title></rect>    <path d="M 58.4,257.5 Q 67.4,255.9 76.4,257.5" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
     <text x="67.4" y="300" text-anchor="middle" class="wd-lbl">Mon</text>
     <rect x="101.3" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="101.3" y="257.6" width="26" height="27.4" rx="5.5" fill="url(#barIce)"><title>Tue: 644 contributions</title></rect>    <path d="M 105.3,260.4 Q 114.3,258.8 123.3,260.4" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
     <text x="114.3" y="300" text-anchor="middle" class="wd-lbl">Tue</text>
@@ -113,7 +113,7 @@
     <text x="254.9" y="300" text-anchor="middle" class="wd-lbl wd-peak">Fri</text>
     <rect x="288.7" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="288.7" y="255.8" width="26" height="29.2" rx="5.5" fill="url(#barIce)"><title>Sat: 686 contributions</title></rect>    <path d="M 292.7,258.6 Q 301.7,257.0 310.7,258.6" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
     <text x="301.7" y="300" text-anchor="middle" class="wd-lbl">Sat</text>
-    <rect x="335.6" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="335.6" y="238.4" width="26" height="46.6" rx="5.5" fill="url(#barIce)"><title>Sun: 1,093 contributions</title></rect>    <path d="M 339.6,241.2 Q 348.6,239.6 357.6,241.2" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
+    <rect x="335.6" y="235" width="26" height="50" rx="5.5" fill="#183148"/>    <rect x="335.6" y="237.6" width="26" height="47.4" rx="5.5" fill="url(#barIce)"><title>Sun: 1,113 contributions</title></rect>    <path d="M 339.6,240.4 Q 348.6,238.8 357.6,240.4" fill="none" stroke="#cfe4f7" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
     <text x="348.6" y="300" text-anchor="middle" class="wd-lbl">Sun</text>
   </g>
 
@@ -124,19 +124,19 @@
     <text x="818" y="222" class="small" text-anchor="end">public repos</text>
 
     <clipPath id="langBar"><rect x="422" y="236" width="396" height="12" rx="6"/></clipPath>    <g clip-path="url(#langBar)">
-      <rect x="422.0" y="236" width="229.0" height="12" fill="#f34b7d"/>
-      <rect x="650.4" y="236" width="122.5" height="12" fill="#5599d6"/>
-      <rect x="772.3" y="236" width="32.5" height="12" fill="#A97BFF"/>
-      <rect x="804.2" y="236" width="5.8" height="12" fill="#6c9bff"/>
-      <rect x="809.4" y="236" width="4.9" height="12" fill="#f1e05a"/>
-      <rect x="813.7" y="236" width="2.8" height="12" fill="#e09145"/>
-      <rect x="815.9" y="236" width="2.7" height="12" fill="#6e7681"/>
+      <rect x="422.0" y="236" width="234.3" height="12" fill="#f34b7d"/>
+      <rect x="655.7" y="236" width="118.8" height="12" fill="#5599d6"/>
+      <rect x="773.9" y="236" width="31.3" height="12" fill="#A97BFF"/>
+      <rect x="804.6" y="236" width="5.6" height="12" fill="#6c9bff"/>
+      <rect x="809.6" y="236" width="4.7" height="12" fill="#f1e05a"/>
+      <rect x="813.8" y="236" width="2.7" height="12" fill="#e09145"/>
+      <rect x="815.8" y="236" width="2.8" height="12" fill="#6e7681"/>
       <rect x="422" y="236" width="396" height="4" fill="#ffffff" opacity="0.16"/>    </g>
-    <circle cx="426.5" cy="269.0" r="4.2" fill="#f34b7d" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="436.0" y="273" class="small">C++ <tspan class="mono" style="font-size:11px">57.7%</tspan></text>
-    <circle cx="558.5" cy="269.0" r="4.2" fill="#5599d6" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="568.0" y="273" class="small">Python <tspan class="mono" style="font-size:11px">30.8%</tspan></text>
-    <circle cx="690.5" cy="269.0" r="4.2" fill="#A97BFF" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="700.0" y="273" class="small">Kotlin <tspan class="mono" style="font-size:11px">8.1%</tspan></text>
+    <circle cx="426.5" cy="269.0" r="4.2" fill="#f34b7d" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="436.0" y="273" class="small">C++ <tspan class="mono" style="font-size:11px">59.0%</tspan></text>
+    <circle cx="558.5" cy="269.0" r="4.2" fill="#5599d6" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="568.0" y="273" class="small">Python <tspan class="mono" style="font-size:11px">29.8%</tspan></text>
+    <circle cx="690.5" cy="269.0" r="4.2" fill="#A97BFF" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="700.0" y="273" class="small">Kotlin <tspan class="mono" style="font-size:11px">7.8%</tspan></text>
     <circle cx="426.5" cy="291.0" r="4.2" fill="#6c9bff" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="436.0" y="295" class="small">Lua <tspan class="mono" style="font-size:11px">1.3%</tspan></text>
-    <circle cx="558.5" cy="291.0" r="4.2" fill="#f1e05a" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="568.0" y="295" class="small">JavaScript <tspan class="mono" style="font-size:11px">1.1%</tspan></text>
+    <circle cx="558.5" cy="291.0" r="4.2" fill="#f1e05a" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="568.0" y="295" class="small">JavaScript <tspan class="mono" style="font-size:11px">1.0%</tspan></text>
     <circle cx="690.5" cy="291.0" r="4.2" fill="#e09145" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>    <text x="700.0" y="295" class="small">Java <tspan class="mono" style="font-size:11px">0.5%</tspan></text>
   </g>
   </g>
